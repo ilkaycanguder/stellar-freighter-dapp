@@ -1,0 +1,26 @@
+[package]
+name = "pulse"
+version = "0.1.0"
+description = "Stellar Pulse - record daily pulse on-chain"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+soroban-sdk = { workspace = true }
+
+[dev-dependencies]
+soroban-sdk = { workspace = true, features = ["testutils"] }
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = "symbols"
+panic = "abort"
+overflow-checks = true
+
+[profile.release-with-logs]
+inherits = "release"
+strip = "none"
